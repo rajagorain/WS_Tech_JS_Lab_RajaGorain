@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>WS Tech – JS Functions Lab | Raja Gorain</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f0f4f8;
+      padding: 30px 20px;
+      color: #2d3748;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 1.8rem;
+      margin-bottom: 6px;
+      color: #2b6cb0;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #718096;
+      margin-bottom: 30px;
+      font-size: 0.95rem;
+    }
+
+    .section {
+      background: #fff;
+      border-radius: 10px;
+      padding: 20px 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+    }
+
+    .section h2 {
+      font-size: 1rem;
+      color: #2b6cb0;
+      margin-bottom: 14px;
+      border-bottom: 1.5px solid #ebf4ff;
+      padding-bottom: 8px;
+    }
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    input[type="text"], input[type="number"] {
+      padding: 8px 12px;
+      border: 1.5px solid #cbd5e0;
+      border-radius: 7px;
+      font-size: 0.95rem;
+      outline: none;
+      width: 160px;
+      transition: border-color 0.2s;
+    }
+
+    input:focus { border-color: #4299e1; }
+
+    button {
+      padding: 8px 18px;
+      background: #4299e1;
+      color: #fff;
+      border: none;
+      border-radius: 7px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    button:hover { background: #3182ce; }
+    button:active { transform: scale(0.97); }
+
+    .output {
+      margin-top: 8px;
+      padding: 8px 14px;
+      background: #ebf8ff;
+      border-radius: 7px;
+      font-size: 0.92rem;
+      color: #2c5282;
+      font-weight: 500;
+      min-height: 34px;
+    }
+
+    .color-div {
+      width: 100%;
+      height: 60px;
+      border-radius: 8px;
+      background: #bee3f8;
+      margin-bottom: 10px;
+      transition: background 0.4s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      color: #2c5282;
+    }
+
+    .error { color: #e53e3e; }
+    .success { color: #276749; }
+
+    .tag {
+      display: inline-block;
+      background: #ebf4ff;
+      color: #2b6cb0;
+      border-radius: 5px;
+      padding: 2px 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-right: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>WS Tech – JavaScript Functions Lab</h1>
+  <p class="subtitle">Submitted by: <strong>Raja Gorain</strong></p>
+
+  <!-- Q1 -->
+  <div class="section">
+    <h2><span class="tag">Q1</span> greet() – Print Hello JavaScript</h2>
+    <div class="row">
+      <button onclick="runGreet()">Run greet()</button>
+    </div>
+    <div class="output" id="out1"></div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="section">
+    <h2><span class="tag">Q2</span> square(n) – Square of a Number</h2>
+    <div class="row">
+      <input type="number" id="in2" placeholder="Enter number" />
+      <button onclick="runSquare()">Calculate</button>
+    </div>
+    <div class="output" id="out2"></div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="section">
+    <h2><span class="tag">Q3</span> add(a, b) – Sum of Two Numbers</h2>
+    <div class="row">
+      <input type="number" id="in3a" placeholder="Number A" />
+      <input type="number" id="in3b" placeholder="Number B" />
+      <button onclick="runAdd()">Add</button>
+    </div>
+    <div class="output" id="out3"></div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="section">
+    <h2><span class="tag">Q4</span> isEven(num) – Even or Odd</h2>
+    <div class="row">
+      <input type="number" id="in4" placeholder="Enter number" />
+      <button onclick="runIsEven()">Check</button>
+    </div>
+    <div class="output" id="out4"></div>
+  </div>
+
+  <!-- Q5 -->
+  <div class="section">
+    <h2><span class="tag">Q5</span> sayName(name) – Alert Welcome</h2>
+    <div class="row">
+      <input type="text" id="in5" placeholder="Enter your name" />
+      <button onclick="runSayName()">Say Welcome</button>
+    </div>
+  </div>
+
+  <!-- Q6 -->
+  <div class="section">
+    <h2><span class="tag">Q6</span> areaOfRectangle(length, width)</h2>
+    <div class="row">
+      <input type="number" id="in6l" placeholder="Length" />
+      <input type="number" id="in6w" placeholder="Width" />
+      <button onclick="runArea()">Calculate Area</button>
+    </div>
+    <div class="output" id="out6"></div>
+  </div>
+
+  <!-- Q7 -->
+  <div class="section">
+    <h2><span class="tag">Q7</span> maxOfTwo(a, b) – Larger Number</h2>
+    <div class="row">
+      <input type="number" id="in7a" placeholder="Number A" />
+      <input type="number" id="in7b" placeholder="Number B" />
+      <button onclick="runMax()">Find Max</button>
+    </div>
+    <div class="output" id="out7"></div>
+  </div>
+
+  <!-- Q8 -->
+  <div class="section">
+    <h2><span class="tag">Q8</span> convertToUpper(text) – Uppercase</h2>
+    <div class="row">
+      <input type="text" id="in8" placeholder="Enter text" />
+      <button onclick="runUpper()">Convert</button>
+    </div>
+    <div class="output" id="out8"></div>
+  </div>
+
+  <!-- Q9 -->
+  <div class="section">
+    <h2><span class="tag">Q9</span> calculateBill(price, quantity) – Total Bill</h2>
+    <div class="row">
+      <input type="number" id="in9p" placeholder="Price" />
+      <input type="number" id="in9q" placeholder="Quantity" />
+      <button onclick="runBill()">Calculate Bill</button>
+    </div>
+    <div class="output" id="out9"></div>
+  </div>
+
+  <!-- Q10 -->
+  <div class="section">
+    <h2><span class="tag">Q10</span> grade(marks) – A / B / C Grade</h2>
+    <div class="row">
+      <input type="number" id="in10" placeholder="Enter marks (0-100)" />
+      <button onclick="runGrade()">Get Grade</button>
+    </div>
+    <div class="output" id="out10"></div>
+  </div>
+
+  <!-- Q11 -->
+  <div class="section">
+    <h2><span class="tag">Q11</span> Arrow Function – multiply(a, b)</h2>
+    <div class="row">
+      <input type="number" id="in11a" placeholder="Number A" />
+      <input type="number" id="in11b" placeholder="Number B" />
+      <button onclick="runMultiply()">Multiply</button>
+    </div>
+    <div class="output" id="out11"></div>
+  </div>
+
+  <!-- Q12 -->
+  <div class="section">
+    <h2><span class="tag">Q12</span> Arrow Function – isPositive(num)</h2>
+    <div class="row">
+      <input type="number" id="in12" placeholder="Enter number" />
+      <button onclick="runIsPositive()">Check</button>
+    </div>
+    <div class="output" id="out12"></div>
+  </div>
+
+  <!-- Q13 -->
+  <div class="section">
+    <h2><span class="tag">Q13</span> Arrow Function – cube(n)</h2>
+    <div class="row">
+      <input type="number" id="in13" placeholder="Enter number" />
+      <button onclick="runCube()">Cube</button>
+    </div>
+    <div class="output" id="out13"></div>
+  </div>
+
+  <!-- Q14 -->
+  <div class="section">
+    <h2><span class="tag">Q14</span> Show Current Time Button</h2>
+    <div class="row">
+      <button onclick="showTime()">Show Time</button>
+    </div>
+    <div class="output" id="out14"></div>
+  </div>
+
+  <!-- Q15 -->
+  <div class="section">
+    <h2><span class="tag">Q15</span> Textbox Input → Alert</h2>
+    <div class="row">
+      <input type="text" id="in15" placeholder="Type something..." />
+      <button onclick="showInputAlert()">Show Alert</button>
+    </div>
+  </div>
+
+  <!-- Q16 -->
+  <div class="section">
+    <h2><span class="tag">Q16</span> changeColor() – Change Div Background</h2>
+    <div class="color-div" id="colorDiv">Color changes here</div>
+    <button onclick="changeColor()">Change Color</button>
+  </div>
+
+  <!-- Q17 -->
+  <div class="section">
+    <h2><span class="tag">Q17</span> validateName() – Validate Name Field</h2>
+    <div class="row">
+      <input type="text" id="in17" placeholder="Enter your name" />
+      <button onclick="runValidateName()">Validate</button>
+    </div>
+    <div class="output" id="out17"></div>
+  </div>
+
+  <!-- Q18 -->
+  <div class="section">
+    <h2><span class="tag">Q18</span> showMessage(msg) – Display in Div</h2>
+    <div class="row">
+      <input type="text" id="in18" placeholder="Type a message" />
+      <button onclick="runShowMessage()">Show Message</button>
+    </div>
+    <div class="output" id="out18"></div>
+  </div>
+
+  <!-- Q19 -->
+  <div class="section">
+    <h2><span class="tag">Q19</span> Employee Form with Function Validation</h2>
+    <div class="row">
+      <input type="text" id="empName" placeholder="Employee Name" />
+      <input type="text" id="empEmail" placeholder="Employee Email" />
+      <button onclick="validateEmployee()">Submit</button>
+    </div>
+    <div class="output" id="out19"></div>
+  </div>
+
+  <!-- Q20 -->
+  <div class="section">
+    <h2><span class="tag">Q20</span> Largest Number in Array</h2>
+    <div class="row">
+      <input type="text" id="in20" placeholder="e.g. 3, 7, 1, 9, 4" />
+      <button onclick="runLargest()">Find Largest</button>
+    </div>
+    <div class="output" id="out20"></div>
+  </div>
+
+  <!-- Q21 -->
+  <div class="section">
+    <h2><span class="tag">Q21</span> Reverse a String</h2>
+    <div class="row">
+      <input type="text" id="in21" placeholder="Enter a string" />
+      <button onclick="runReverse()">Reverse</button>
+    </div>
+    <div class="output" id="out21"></div>
+  </div>
+
+  <!-- Q22 -->
+  <div class="section">
+    <h2><span class="tag">Q22</span> Count Vowels in a String</h2>
+    <div class="row">
+      <input type="text" id="in22" placeholder="Enter a string" />
+      <button onclick="runCountVowels()">Count Vowels</button>
+    </div>
+    <div class="output" id="out22"></div>
+  </div>
+
+  <!-- Q23 -->
+  <div class="section">
+    <h2><span class="tag">Q23</span> Factorial of a Number</h2>
+    <div class="row">
+      <input type="number" id="in23" placeholder="Enter number" />
+      <button onclick="runFactorial()">Calculate</button>
+    </div>
+    <div class="output" id="out23"></div>
+  </div>
+
+  <!-- Q24 -->
+  <div class="section">
+    <h2><span class="tag">Q24</span> Filter Even Numbers from Array</h2>
+    <div class="row">
+      <input type="text" id="in24" placeholder="e.g. 1, 2, 3, 4, 5" />
+      <button onclick="runFilterEven()">Filter Evens</button>
+    </div>
+    <div class="output" id="out24"></div>
+  </div>
+
+  <script src="functions.js"></script>
+</body>
+</html>
